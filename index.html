@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+<title>For Faiza</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Great+Vibes&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #fdf5f1;
+    --cream-deep: #f9ece6;
+    --blush: #f4cfc8;
+    --blossom: #f0a6a6;
+    --rose: #d37878;
+    --rose-deep: #a85454;
+    --ink: #4a3832;
+    --ink-soft: #6b4a42;
+    --gold: #c8a27c;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  body {
+    font-family: 'Lora', serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.7;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* falling petals */
+  .petals {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+  }
+
+  .petal {
+    position: absolute;
+    top: -30px;
+    width: 14px;
+    height: 12px;
+    background: radial-gradient(ellipse at 30% 30%, #fce4e4 0%, #f4a6a6 60%, #d88080 100%);
+    border-radius: 150% 0 150% 0 / 100% 0 100% 0;
+    opacity: 0.8;
+    animation: fall linear infinite;
+    filter: drop-shadow(0 1px 2px rgba(168, 84, 84, 0.15));
+  }
+
+  @keyframes fall {
+    0% {
+      transform: translateY(0) translateX(0) rotate(0deg);
+      opacity: 0;
+    }
+    10% { opacity: 0.85; }
+    100% {
+      transform: translateY(110vh) translateX(var(--drift, 80px)) rotate(720deg);
+      opacity: 0.6;
+    }
+  }
+
+  /* INTRO OVERLAY */
+  .intro {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(ellipse at center, #fce8e3 0%, var(--cream) 70%);
+    z-index: 200;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 24px;
+    transition: opacity 1.2s ease;
+    cursor: pointer;
+  }
+
+  .intro.hidden {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .intro-for {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1rem, 2vw, 1.3rem);
+    font-style: italic;
+    color: var(--ink-soft);
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    animation: fadeIn 1.5s 0.3s both;
+  }
+
+  .intro-name {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(4.5rem, 12vw, 8rem);
+    color: var(--rose-deep);
+    line-height: 1;
+    margin-bottom: 20px;
+    animation: fadeIn 2s 1s both;
+  }
+
+  .intro-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(1rem, 1.6vw, 1.2rem);
+    color: var(--ink-soft);
+    max-width: 460px;
+    text-align: center;
+    margin-bottom: 44px;
+    animation: fadeIn 1.5s 2.2s both;
+  }
+
+  .intro-btn {
+    background: var(--rose-deep);
+    color: white;
+    border: none;
+    padding: 16px 40px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 24px rgba(168, 84, 84, 0.3);
+    animation: fadeIn 1.5s 3s both, pulse 2.5s 4s infinite;
+  }
+
+  .intro-btn:hover {
+    background: var(--rose);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(168, 84, 84, 0.4);
+  }
+
+  .intro-hint {
+    margin-top: 30px;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    opacity: 0.7;
+    animation: fadeIn 1.5s 3.5s both;
+  }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 8px 24px rgba(168, 84, 84, 0.3); }
+    50% { box-shadow: 0 8px 30px rgba(168, 84, 84, 0.5), 0 0 0 8px rgba(168, 84, 84, 0.1); }
+  }
+
+  /* pages */
+  .pages {
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+  }
+
+  .page {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 28px 120px;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(20px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .page.active {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  .page-inner {
+    max-width: 680px;
+    width: 100%;
+    text-align: center;
+  }
+
+  /* page backgrounds */
+  .page[data-bg="1"] { background: radial-gradient(ellipse at top, #fce8e3 0%, var(--cream) 70%); }
+  .page[data-bg="2"] { background: linear-gradient(180deg, var(--cream) 0%, #fbf0ec 100%); }
+  .page[data-bg="3"] { background: #fbf0ec; }
+  .page[data-bg="4"] { background: linear-gradient(180deg, #fbf0ec 0%, #f9e9e2 100%); }
+  .page[data-bg="5"] { background: #f9e9e2; }
+  .page[data-bg="6"] { background: linear-gradient(180deg, #f9e9e2 0%, #fbf0ec 100%); }
+  .page[data-bg="7"] { background: #fbf0ec; }
+  .page[data-bg="8"] { background: linear-gradient(180deg, #fbf0ec 0%, var(--cream) 100%); }
+  .page[data-bg="9"] { background: var(--cream-deep); }
+  .page[data-bg="10"] { background: linear-gradient(180deg, var(--cream-deep) 0%, var(--cream) 100%); }
+  .page[data-bg="11"] { background: radial-gradient(ellipse at bottom, #f9e1dc 0%, var(--cream) 70%); }
+  .page[data-bg="12"] { background: var(--cream); }
+
+  h1, h2, h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    color: var(--ink);
+    letter-spacing: 0.01em;
+  }
+
+  .script {
+    font-family: 'Great Vibes', cursive;
+    color: var(--rose-deep);
+    line-height: 1;
+  }
+
+  /* hero page */
+  .hero-for {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.1rem, 2vw, 1.5rem);
+    font-style: italic;
+    color: var(--ink-soft);
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+
+  .hero-name {
+    font-size: clamp(4.5rem, 13vw, 9rem);
+    margin-bottom: 24px;
+  }
+
+  .hero-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(1rem, 1.6vw, 1.25rem);
+    color: var(--ink-soft);
+    max-width: 480px;
+    margin: 0 auto 30px;
+  }
+
+  .hero-date {
+    font-family: 'Lora', serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.3em;
+    color: var(--rose);
+    text-transform: uppercase;
+  }
+
+  /* chapter pages */
+  .chapter-label {
+    display: inline-block;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 0.9rem;
+    color: var(--rose);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    padding: 0 18px;
+    position: relative;
+  }
+
+  .chapter-label::before, .chapter-label::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 24px;
+    height: 1px;
+    background: var(--rose);
+    opacity: 0.5;
+  }
+
+  .chapter-label::before { right: 100%; }
+  .chapter-label::after { left: 100%; }
+
+  .page h2 {
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    font-weight: 300;
+    margin-bottom: 24px;
+    font-style: italic;
+  }
+
+  .page p {
+    font-size: clamp(0.98rem, 1.3vw, 1.1rem);
+    color: var(--ink-soft);
+    max-width: 540px;
+    margin: 0 auto 16px;
+  }
+
+  .flower-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin: 20px 0;
+    color: var(--blossom);
+  }
+
+  .flower-divider::before, .flower-divider::after {
+    content: '';
+    width: 40px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--blossom), transparent);
+  }
+
+  .flower-divider svg { width: 22px; height: 22px; }
+
+  .ornament {
+    display: block;
+    margin: 24px auto 0;
+    font-size: 1.3rem;
+    color: var(--blossom);
+    letter-spacing: 0.8em;
+    padding-left: 0.8em;
+  }
+
+  /* moments page */
+  .moments-heading h2 { margin-bottom: 10px; }
+  .moments-heading .sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--ink-soft);
+    font-size: 1rem;
+    margin-bottom: 30px;
+  }
+
+  .moments-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  .moment-card {
+    background: white;
+    padding: 20px 18px;
+    border-radius: 4px;
+    box-shadow: 0 6px 20px rgba(168, 84, 84, 0.08);
+    cursor: pointer;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    border: 1px solid rgba(168, 84, 84, 0.08);
+  }
+
+  .moment-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--blush), var(--rose), var(--blush));
+    transform: scaleX(0);
+    transition: transform 0.4s ease;
+  }
+
+  .moment-card.open, .moment-card:hover { transform: translateY(-3px); }
+  .moment-card.open::before, .moment-card:hover::before { transform: scaleX(1); }
+
+  .moment-card .petal-icon {
+    font-size: 1.5rem;
+    color: var(--blossom);
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  .moment-card h3 {
+    font-size: 1.1rem;
+    font-style: italic;
+    margin-bottom: 8px;
+  }
+
+  .moment-card .preview {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--ink-soft);
+    font-size: 0.9rem;
+  }
+
+  .moment-card .reveal {
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--rose-deep);
+    font-size: 0.88rem;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--blush);
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: all 0.5s ease;
+  }
+
+  .moment-card.open .reveal {
+    max-height: 240px;
+    opacity: 1;
+  }
+
+  /* phrases page */
+  .phrase-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+    margin-top: 24px;
+  }
+
+  .phrase {
+    padding: 8px 16px;
+    background: white;
+    border-radius: 40px;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+    box-shadow: 0 3px 10px rgba(168, 84, 84, 0.08);
+    border: 1px solid rgba(168, 84, 84, 0.1);
+    transition: all 0.3s ease;
+  }
+
+  .phrase.big {
+    font-size: 1.3rem;
+    padding: 10px 22px;
+    color: var(--rose-deep);
+  }
+
+  .phrase.medium {
+    font-size: 1.1rem;
+    padding: 9px 20px;
+  }
+
+  /* letter page */
+  .envelope {
+    max-width: 600px;
+    margin: 0 auto;
+    background: white;
+    padding: 44px 36px;
+    border-radius: 2px;
+    box-shadow: 0 20px 50px rgba(168, 84, 84, 0.12);
+    position: relative;
+    text-align: left;
+    border: 1px solid rgba(168, 84, 84, 0.08);
+  }
+
+  .envelope::before {
+    content: '';
+    position: absolute;
+    inset: 8px;
+    border: 1px solid rgba(168, 84, 84, 0.15);
+    pointer-events: none;
+  }
+
+  .envelope .seal {
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 42px;
+    height: 42px;
+    background: radial-gradient(circle at 30% 30%, var(--rose) 0%, var(--rose-deep) 100%);
+    border-radius: 50%;
+    box-shadow: 0 4px 10px rgba(168, 84, 84, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-family: 'Great Vibes', cursive;
+    font-size: 1.4rem;
+    padding-bottom: 4px;
+  }
+
+  .envelope h2 {
+    font-size: 2rem;
+    color: var(--rose-deep);
+    margin-bottom: 6px;
+    font-family: 'Great Vibes', cursive;
+    font-weight: 400;
+    font-style: normal;
+    text-align: left;
+  }
+
+  .envelope .date-line {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    margin-bottom: 22px;
+    letter-spacing: 0.1em;
+  }
+
+  .envelope p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    color: var(--ink);
+    margin-bottom: 14px;
+    line-height: 1.7;
+    text-align: left;
+    max-width: none;
+  }
+
+  .envelope p.urdu {
+    color: var(--rose-deep);
+    font-style: italic;
+  }
+
+  .envelope .sign-off {
+    font-family: 'Great Vibes', cursive;
+    font-size: 2rem;
+    color: var(--rose-deep);
+    margin-top: 20px;
+    text-align: right;
+  }
+
+  .envelope .ps {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px dashed rgba(168, 84, 84, 0.2);
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+  }
+
+  /* hearts page */
+  .heart-btn {
+    background: none;
+    border: none;
+    font-size: 5rem;
+    cursor: pointer;
+    color: var(--rose);
+    transition: transform 0.15s ease;
+    filter: drop-shadow(0 4px 10px rgba(168, 84, 84, 0.25));
+    margin-top: 20px;
+  }
+
+  .heart-btn:active { transform: scale(0.92); }
+
+  .heart-count {
+    margin-top: 16px;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--rose-deep);
+    font-size: 1.05rem;
+  }
+
+  .floater {
+    position: fixed;
+    pointer-events: none;
+    font-size: 1.8rem;
+    animation: floatUp 2.2s ease-out forwards;
+    z-index: 99;
+  }
+
+  @keyframes floatUp {
+    0% { opacity: 1; transform: translate(-50%, 0) scale(0.6); }
+    50% { opacity: 1; transform: translate(calc(-50% + var(--x, 20px)), -80px) scale(1.2); }
+    100% { opacity: 0; transform: translate(calc(-50% + var(--x, 20px)), -160px) scale(0.8); }
+  }
+
+  .end-sig {
+    margin-top: 40px;
+    font-family: 'Great Vibes', cursive;
+    color: var(--rose-deep);
+    font-size: 1.8rem;
+  }
+
+  .end-sig .small {
+    display: block;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+    letter-spacing: 0.1em;
+    margin-top: 6px;
+  }
+
+  /* nav controls */
+  .nav-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0; right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 24px;
+    z-index: 50;
+    background: linear-gradient(to top, rgba(253, 245, 241, 0.95), rgba(253, 245, 241, 0));
+    pointer-events: none;
+  }
+
+  .nav-btn {
+    pointer-events: auto;
+    background: white;
+    border: 1px solid rgba(168, 84, 84, 0.2);
+    color: var(--rose-deep);
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.4rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 18px rgba(168, 84, 84, 0.15);
+    transition: all 0.25s ease;
+  }
+
+  .nav-btn:hover { background: var(--rose-deep); color: white; transform: scale(1.08); }
+  .nav-btn:disabled { opacity: 0.3; cursor: default; }
+  .nav-btn:disabled:hover { background: white; color: var(--rose-deep); transform: none; }
+
+  .progress {
+    pointer-events: auto;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--rose-deep);
+    font-size: 0.9rem;
+    letter-spacing: 0.15em;
+    background: white;
+    padding: 8px 18px;
+    border-radius: 40px;
+    box-shadow: 0 4px 14px rgba(168, 84, 84, 0.12);
+    border: 1px solid rgba(168, 84, 84, 0.1);
+  }
+
+  /* music toggle */
+  .music-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 60;
+    background: white;
+    border: 1px solid rgba(168, 84, 84, 0.2);
+    color: var(--rose-deep);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 14px rgba(168, 84, 84, 0.12);
+    transition: all 0.25s ease;
+  }
+
+  .music-toggle:hover { background: var(--rose-deep); color: white; }
+
+  .music-toggle svg { width: 20px; height: 20px; }
+
+  /* hint for tap */
+  .tap-hint {
+    position: fixed;
+    bottom: 90px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--rose);
+    font-size: 0.85rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0;
+    transition: opacity 1s ease;
+    z-index: 49;
+    pointer-events: none;
+  }
+
+  .tap-hint.show { opacity: 0.6; animation: pulseHint 2s infinite; }
+
+  @keyframes pulseHint {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 0.8; }
+  }
+
+  @media (max-width: 600px) {
+    .page { padding: 50px 20px 100px; }
+    .envelope { padding: 34px 24px; }
+    .envelope p { font-size: 1rem; }
+    .nav-btn { width: 46px; height: 46px; font-size: 1.2rem; }
+    .moments-grid { grid-template-columns: 1fr 1fr; }
+    .moment-card { padding: 16px 12px; }
+    .moment-card h3 { font-size: 1rem; }
+    .moment-card .preview { font-size: 0.82rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="petals" id="petals"></div>
+
+<!-- INTRO -->
+<div class="intro" id="intro">
+  <div class="intro-for">A day I want to keep</div>
+  <div class="intro-name">Faiza</div>
+  <div class="intro-sub">Some days you know, even while they are still happening, that you will remember them forever. Tap to open.</div>
+  <button class="intro-btn" id="introBtn">Begin</button>
+  <div class="intro-hint">Best with sound on</div>
+</div>
+
+<!-- AUDIO -->
+<audio id="bgMusic" loop preload="auto">
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<!-- MUSIC TOGGLE -->
+<button class="music-toggle" id="musicToggle" title="Toggle music" style="display:none;">
+  <svg id="musicIconOn" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
+  <svg id="musicIconOff" viewBox="0 0 24 24" fill="currentColor" style="display:none;"><path d="M4.27 3L3 4.27 9 10.27V13.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4v-4.73l7.73 7.73L20 18.73 4.27 3zM13 7h4V3h-6v5.18l2 2V7z"/></svg>
+</button>
+
+<!-- PAGES -->
+<div class="pages" id="pages">
+
+  <!-- 1 Hero -->
+  <section class="page active" data-bg="1">
+    <div class="page-inner">
+      <div class="hero-for">A day I want to keep</div>
+      <h1 class="script hero-name">Faiza</h1>
+      <p class="hero-sub">Some days you know, even while they are still happening, that you will remember them forever. This was one of those days.</p>
+      <div class="hero-date">April 12 &middot; 2026</div>
+    </div>
+  </section>
+
+  <!-- 2 Swing the Teapot -->
+  <section class="page" data-bg="2">
+    <div class="page-inner">
+      <span class="chapter-label">Chapter One</span>
+      <h2>Swing the Teapot</h2>
+      <div class="flower-divider">
+        <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="2.5"/><ellipse cx="12" cy="5" rx="2" ry="3"/><ellipse cx="12" cy="19" rx="2" ry="3"/><ellipse cx="5" cy="12" rx="3" ry="2"/><ellipse cx="19" cy="12" rx="3" ry="2"/></svg>
+      </div>
+      <p>Floral Park. A table across from you, and a version of me that forgot most of his words.</p>
+      <p>I was shy. You were looking so beautiful I had to remember how to breathe between sentences.</p>
+      <p><em>Across the table kaise ho sakti hai cheek kiss, silly.</em> You had already said that the day before, and I had been thinking about it all morning.</p>
+      <p>We talked. About everything and nothing. And somewhere between the tea and your laugh, I stopped being shy.</p>
+      <span class="ornament">&bull; &bull; &bull;</span>
+    </div>
+  </section>
+
+  <!-- 3 The Drive (fixed) -->
+  <section class="page" data-bg="3">
+    <div class="page-inner">
+      <span class="chapter-label">Chapter Two</span>
+      <h2>Two Cars, One Direction</h2>
+      <p>We had come in separate cars. You were ahead of me, I was following, both of us heading to the park.</p>
+      <p>And then you took the wrong exit.</p>
+      <p>For a few minutes I had no idea when I would see you again. I remember that specific feeling. Not worry exactly. More like the day had just paused in the middle of a sentence.</p>
+      <p>When you finally pulled up, I think I smiled before you even got out of the car. The pause made the next part feel earned.</p>
+      <span class="ornament">&bull; &bull; &bull;</span>
+    </div>
+  </section>
+
+  <!-- 4 Cherry Blossoms -->
+  <section class="page" data-bg="4">
+    <div class="page-inner">
+      <span class="chapter-label">Chapter Three</span>
+      <h2>Cherry Blossoms</h2>
+      <p>A park full of flowers, like someone had built it for us that morning.</p>
+      <p>Your hand in mine for the first time. I remember the exact feeling. A little disbelief, a little quiet, and a warmth that went straight up my arm.</p>
+      <p>We walked under the blossoms and I thought, <em>okay. So this is what those poems were about.</em></p>
+      <span class="ornament">&bull; &bull; &bull;</span>
+    </div>
+  </section>
+
+  <!-- 5 The Bench -->
+  <section class="page" data-bg="5">
+    <div class="page-inner">
+      <span class="chapter-label">Chapter Four</span>
+      <h2>The Bench</h2>
+      <p>I sat close. Closer than I had planned, but you did not move away, so I stayed.</p>
+      <p>I saw your smile from a distance my eyes were not used to. That is what I keep going back to. Not the kiss. The smile just before.</p>
+      <p>Then I kissed your cheek, and you laughed that laugh. I tucked your hair behind your ear like I had been waiting years to have an excuse to do it. You kissed my cheek back and somehow the whole park got quieter.</p>
+      <p><em>Bohat adorable tha.</em> You said that later. I have been thinking about that sentence ever since.</p>
+      <span class="ornament">&bull; &bull; &bull;</span>
+    </div>
+  </section>
+
+  <!-- 6 The Walk -->
+  <section class="page" data-bg="6">
+    <div class="page-inner">
+      <span class="chapter-label">Chapter Five</span>
+      <h2>Hand in Hand</h2>
+      <p>We got up and walked. Hand in hand this time, like we had done it a hundred times before.</p>
+      <p>A hug on the path. Then, very quietly, the first kiss on your lips. No audience except the petals.</p>
+      <p>I remember thinking I did not want to be anywhere else in the world. Not a single other place. Just this slow walk, with you.</p>
+      <span class="ornament">&bull; &bull; &bull;</span>
+    </div>
+  </section>
+
+  <!-- 7 Back to the Bench (fixed) -->
+  <section class="page" data-bg="7">
+    <div class="page-inner">
+      <span class="chapter-label">Chapter Six</span>
+      <h2>Back to Our Bench</h2>
+      <p>We circled back and found the same bench again. Somehow it already felt like ours.</p>
+      <p>We sat and kept kissing, softly, slowly. Sunshine on your face. Sunshine on mine. The kind of afternoon that does not feel like it is really happening until later, when you are driving home and your chest is still warm.</p>
+      <p><em>Shareef bachon wali kisses.</em> You called them that afterward. I love that phrase. It describes the whole day better than any English word I know.</p>
+      <span class="ornament">&bull; &bull; &bull;</span>
+    </div>
+  </section>
+
+  <!-- 8 Goodbye -->
+  <section class="page" data-bg="8">
+    <div class="page-inner">
+      <span class="chapter-label">Chapter Seven</span>
+      <h2>Goodbye, For Now</h2>
+      <p>A hug that lasted a little too long. A kiss on the lips, soft, unhurried. A goodbye that did not feel like one.</p>
+      <p>We both said it at some point. It was a beautiful day.</p>
+      <p>It was more than that. It was the day something real started.</p>
+      <span class="ornament">&bull; &bull; &bull;</span>
+    </div>
+  </section>
+
+  <!-- 9 Moments -->
+  <section class="page" data-bg="9">
+    <div class="page-inner">
+      <div class="moments-heading">
+        <h2>Petals from the Day</h2>
+        <p class="sub">Tap each one. Small memories I do not want to lose.</p>
+      </div>
+      <div class="moments-grid">
+        <div class="moment-card">
+          <span class="petal-icon">&#10047;</span>
+          <h3>The first glance</h3>
+          <p class="preview">When I saw you sitting there and forgot my opening line.</p>
+          <div class="reveal">You looked beautiful. That is the only fair word. The whole restaurant became background noise.</div>
+        </div>
+        <div class="moment-card">
+          <span class="petal-icon">&#10047;</span>
+          <h3>The wrong exit</h3>
+          <p class="preview">The pause I did not know I needed.</p>
+          <div class="reveal">A few minutes of not knowing when you would arrive. It made seeing you pull up feel like the real start of the day.</div>
+        </div>
+        <div class="moment-card">
+          <span class="petal-icon">&#10047;</span>
+          <h3>Your hand</h3>
+          <p class="preview">The first time I actually held it, under the blossoms.</p>
+          <div class="reveal">I was not nervous. Which surprised me. It felt like something that was already ours.</div>
+        </div>
+        <div class="moment-card">
+          <span class="petal-icon">&#10047;</span>
+          <h3>Hair behind your ear</h3>
+          <p class="preview">A very small thing. A very big thing.</p>
+          <div class="reveal">You smiled that exact smile that I now see every time I close my eyes. I will be doing this for a long, long time.</div>
+        </div>
+        <div class="moment-card">
+          <span class="petal-icon">&#10047;</span>
+          <h3>Your laugh</h3>
+          <p class="preview">The sound I am going to chase for a while.</p>
+          <div class="reveal">Warm, surprised, a little shy. My favourite version of you so far. Until the next one.</div>
+        </div>
+        <div class="moment-card">
+          <span class="petal-icon">&#10047;</span>
+          <h3>Just walking</h3>
+          <p class="preview">No big moment. Hand in hand.</p>
+          <div class="reveal">That part told me more than the kisses did. That I could do this for years and not get bored.</div>
+        </div>
+        <div class="moment-card">
+          <span class="petal-icon">&#10047;</span>
+          <h3>Sunshine</h3>
+          <p class="preview">Back at our bench. Quiet. Gold.</p>
+          <div class="reveal">You looked lit from inside. I kept kissing you because I did not know what else to do with the feeling.</div>
+        </div>
+        <div class="moment-card">
+          <span class="petal-icon">&#10047;</span>
+          <h3>The goodbye</h3>
+          <p class="preview">The kiss that made the drive home feel long.</p>
+          <div class="reveal">I sat in the car for a minute before starting it. I was not ready for the day to be over.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 Phrases -->
+  <section class="page" data-bg="10">
+    <div class="page-inner">
+      <h2>Our Little Language</h2>
+      <p style="font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--ink-soft);">The words that have become ours in just a few weeks.</p>
+      <div class="phrase-cloud">
+        <span class="phrase big">Meri jaan</span>
+        <span class="phrase medium">Janaab</span>
+        <span class="phrase">Jaanemann</span>
+        <span class="phrase medium">Sharma sharma kisses</span>
+        <span class="phrase">Shareef bachon wali kisses</span>
+        <span class="phrase medium">Passenger princess</span>
+        <span class="phrase">Head scratches</span>
+        <span class="phrase medium">Full mazay</span>
+        <span class="phrase">Hum apke saath hain</span>
+        <span class="phrase medium">Cutie</span>
+        <span class="phrase">Absence makes the heart grow fonder</span>
+        <span class="phrase">Hayee</span>
+        <span class="phrase medium">Aap humare khayalon mein</span>
+        <span class="phrase">Ouuu</span>
+        <span class="phrase">Inshallah</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 Letter -->
+  <section class="page" data-bg="11">
+    <div class="page-inner">
+      <div class="envelope">
+        <div class="seal">F</div>
+        <h2>For Faiza</h2>
+        <div class="date-line">A letter, written the morning after.</div>
+        <p>Meri jaan,</p>
+        <p>I have been trying to find a way to describe that day without making it smaller, and I do not think I can. So let me just say the smaller things.</p>
+        <p>You were beautiful. That part you already know. But the thing I cannot stop thinking about is how easy it was. The bench, the walk, coming back to the same bench again, none of it felt like a performance. It felt like a place we had both been heading toward for a while without knowing.</p>
+        <p class="urdu">Aap ke saath baith ke wohi sochta raha. Ke yeh pal thehar jaye. Ke time thora slow chalay. Bas itna.</p>
+        <p>I liked that you noticed small things. I liked that you remembered. I liked how you called them <em>shareef bachon wali kisses</em>, and how that one phrase somehow described the entire afternoon.</p>
+        <p>Thank you for showing up. Even with the wrong exit. For trusting me with your hand, your smile, your cheek, your laugh. For the sunshine, for the bench, for not hurrying any of it.</p>
+        <p>Whatever this is, I am in it fully. No half heart. You already know.</p>
+        <p class="urdu">Aap humare khayalon mein hamesha saath hi hoti hain. Aap ki smile meri subah ho gayi hai. Aap ka laugh mere din ki sab se achi cheez ho gayi hai. Bas.</p>
+        <div class="sign-off">&mdash; Seemab</div>
+        <div class="ps">P.S. I still owe you a long drive with the windows down and the nostalgic songs playing. Soon, inshallah.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12 Hearts -->
+  <section class="page" data-bg="12">
+    <div class="page-inner">
+      <h2 style="font-size:clamp(1.8rem,4vw,2.4rem);">If this made you smile,</h2>
+      <p style="font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--rose);">tap the heart as many times as you want.</p>
+      <button class="heart-btn" id="heartBtn" aria-label="tap for hearts">&#9829;</button>
+      <div class="heart-count" id="heartCount">0 hearts, for now</div>
+      <div class="end-sig">
+        Meri jaan.
+        <span class="small">Made for you, with a full heart.</span>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- TAP HINT -->
+<div class="tap-hint" id="tapHint">Tap the arrow to continue</div>
+
+<!-- NAV BAR -->
+<div class="nav-bar">
+  <button class="nav-btn" id="prevBtn" aria-label="previous">&#8592;</button>
+  <div class="progress" id="progress">1 of 12</div>
+  <button class="nav-btn" id="nextBtn" aria-label="next">&#8594;</button>
+</div>
+
+<script>
+  // falling petals
+  (function makePetals() {
+    const petals = document.getElementById('petals');
+    const count = window.innerWidth < 600 ? 18 : 30;
+    for (let i = 0; i < count; i++) {
+      const p = document.createElement('div');
+      p.className = 'petal';
+      const left = Math.random() * 100;
+      const duration = 8 + Math.random() * 10;
+      const delay = -Math.random() * 15;
+      const drift = (Math.random() * 200 - 100) + 'px';
+      const scale = 0.6 + Math.random() * 0.9;
+      p.style.left = left + 'vw';
+      p.style.animationDuration = duration + 's';
+      p.style.animationDelay = delay + 's';
+      p.style.setProperty('--drift', drift);
+      p.style.transform = `scale(${scale})`;
+      petals.appendChild(p);
+    }
+  })();
+
+  // music setup
+  const music = document.getElementById('bgMusic');
+  const musicToggle = document.getElementById('musicToggle');
+  const musicIconOn = document.getElementById('musicIconOn');
+  const musicIconOff = document.getElementById('musicIconOff');
+  music.volume = 0.55;
+
+  let musicOn = true;
+  function updateMusicIcon() {
+    musicIconOn.style.display = musicOn ? 'block' : 'none';
+    musicIconOff.style.display = musicOn ? 'none' : 'block';
+  }
+
+  musicToggle.addEventListener('click', () => {
+    if (musicOn) { music.pause(); musicOn = false; }
+    else { music.play().catch(() => {}); musicOn = true; }
+    updateMusicIcon();
+  });
+
+  // intro to start
+  const intro = document.getElementById('intro');
+  const introBtn = document.getElementById('introBtn');
+
+  function beginExperience() {
+    music.play().catch(() => { musicOn = false; updateMusicIcon(); });
+    intro.classList.add('hidden');
+    musicToggle.style.display = 'flex';
+    setTimeout(() => intro.remove(), 1400);
+    setTimeout(() => document.getElementById('tapHint').classList.add('show'), 2000);
+    setTimeout(() => document.getElementById('tapHint').classList.remove('show'), 7000);
+  }
+
+  introBtn.addEventListener('click', (e) => { e.stopPropagation(); beginExperience(); });
+  intro.addEventListener('click', beginExperience);
+
+  // pagination
+  const pages = document.querySelectorAll('.page');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const progress = document.getElementById('progress');
+  let current = 0;
+
+  function showPage(i) {
+    if (i < 0 || i >= pages.length) return;
+    pages[current].classList.remove('active');
+    current = i;
+    pages[current].classList.add('active');
+    pages[current].scrollTop = 0;
+    progress.textContent = (current + 1) + ' of ' + pages.length;
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === pages.length - 1;
+  }
+
+  prevBtn.addEventListener('click', () => showPage(current - 1));
+  nextBtn.addEventListener('click', () => showPage(current + 1));
+
+  // keyboard arrows
+  document.addEventListener('keydown', (e) => {
+    if (intro.classList.contains('hidden') === false) return;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') { e.preventDefault(); showPage(current + 1); }
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); showPage(current - 1); }
+  });
+
+  // swipe support
+  let touchStartX = 0, touchStartY = 0;
+  document.addEventListener('touchstart', (e) => {
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+  }, { passive: true });
+
+  document.addEventListener('touchend', (e) => {
+    if (!intro.classList.contains('hidden')) return;
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    const dy = e.changedTouches[0].clientY - touchStartY;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+      if (dx < 0) showPage(current + 1);
+      else showPage(current - 1);
+    }
+  }, { passive: true });
+
+  // tap moment cards
+  document.querySelectorAll('.moment-card').forEach(card => {
+    card.addEventListener('click', (e) => {
+      e.stopPropagation();
+      card.classList.toggle('open');
+    });
+  });
+
+  // hearts
+  (function hearts() {
+    const btn = document.getElementById('heartBtn');
+    const count = document.getElementById('heartCount');
+    let n = 0;
+    const phrases = [
+      'hearts, for now',
+      'hearts and counting',
+      'and still counting',
+      'okay you have a lot of feelings',
+      'passenger princess approved',
+      'meri jaan',
+      'full mazay',
+      'absolutely smitten',
+      'this is getting out of hand (in a good way)'
+    ];
+    const emojis = ['\u2665', '\u273F', '\u2740', '\u2764'];
+
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      n++;
+      const phraseIdx = Math.min(Math.floor(n / 5), phrases.length - 1);
+      count.textContent = n + ' ' + phrases[phraseIdx];
+      const rect = btn.getBoundingClientRect();
+      const f = document.createElement('div');
+      f.className = 'floater';
+      f.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      f.style.left = (rect.left + rect.width / 2) + 'px';
+      f.style.top = (rect.top + rect.height / 2) + 'px';
+      f.style.color = ['#d37878', '#a85454', '#f0a6a6', '#c8a27c'][Math.floor(Math.random() * 4)];
+      f.style.setProperty('--x', (Math.random() * 80 - 40) + 'px');
+      document.body.appendChild(f);
+      setTimeout(() => f.remove(), 2200);
+    });
+  })();
+</script>
+
+</body>
+</html>
